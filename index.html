@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#416f87">
+    <meta name="description" content="A personal perfume and scent-combo journal.">
+    <title>BB App — Perfume Journal</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="BB App home">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span>Perfume Journal</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="button button-quiet" id="profile-button" type="button" aria-controls="profile-panel" aria-pressed="false">Profile</button>
+        <button class="button button-quiet" id="export-button" type="button">Export backup</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <p class="eyebrow">YOUR PERSONAL SCENT BOOK</p>
+        <h1>Find your next<br><span>favorite scent.</span></h1>
+        <p class="hero-copy">Keep your perfumes, notes, and favorite scent combinations all in one place.</p>
+        <div class="summary" aria-label="Collection summary">
+          <div><strong id="perfume-count">0</strong><span>perfumes</span></div>
+          <div><strong id="combo-count">0</strong><span>combinations</span></div>
+          <div><strong id="top-rating">—</strong><span>top rating</span></div>
+        </div>
+        <div class="scent-mascots" aria-hidden="true">
+          <div class="scent-mascot scent-mascot-pink">
+            <span class="mascot-spray"></span>
+            <span class="mascot-face"><i></i><i></i></span>
+            <span class="mascot-smile"></span>
+          </div>
+          <div class="scent-mascot scent-mascot-blue">
+            <span class="mascot-spray"></span>
+            <span class="mascot-face"><i></i><i></i></span>
+            <span class="mascot-smile"></span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Journal sections" aria-orientation="horizontal">
+        <button class="tab is-active" id="perfumes-tab" role="tab" aria-selected="true" aria-controls="perfumes-panel" tabindex="0" data-panel="perfumes-panel" type="button">My perfumes</button>
+        <button class="tab" id="combos-tab" role="tab" aria-selected="false" aria-controls="combos-panel" tabindex="-1" data-panel="combos-panel" type="button">Scent combinations</button>
+        <button class="tab" id="wishlist-tab" role="tab" aria-selected="false" aria-controls="wishlist-panel" tabindex="-1" data-panel="wishlist-panel" type="button">Wishlist</button>
+        <button class="tab" id="recommendations-tab" role="tab" aria-selected="false" aria-controls="recommendations-panel" tabindex="-1" data-panel="recommendations-panel" type="button">Recommendations</button>
+      </nav>
+
+      <section class="panel is-visible" id="perfumes-panel" role="tabpanel" aria-labelledby="perfumes-tab" tabindex="0">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2 id="perfumes-heading">My perfumes</h2>
+          </div>
+          <label class="sort-control">Sort
+            <select id="perfume-sort" aria-label="Sort perfumes">
+              <option value="rating">Highest rated</option>
+              <option value="name">Name A–Z</option>
+              <option value="recent">Recently added</option>
+            </select>
+          </label>
+        </div>
+
+        <form class="card form-card" id="perfume-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">✦</div>
+            <div><h3 id="perfume-form-heading">Add a perfume</h3><p>Save what you love about it.</p></div>
+          </div>
+          <input id="perfume-id" type="hidden">
+          <div class="form-grid">
+            <label>Perfume name
+              <input id="perfume-name" name="name" maxlength="80" placeholder="e.g. Vanilla Woods" required>
+            </label>
+            <label class="brand-field">Brand
+              <input id="perfume-brand" name="brand" maxlength="80" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="perfume-brand-suggestions" autocomplete="off" placeholder="e.g. The 7 Virtues">
+              <span id="perfume-brand-suggestions" class="brand-suggestions" role="listbox" aria-label="Brand suggestions" hidden></span>
+            </label>
+          </div>
+          <label>Notes
+            <input id="perfume-notes" name="notes" maxlength="240" placeholder="Vanilla, marshmallow, almond">
+            <span class="hint">Separate notes with commas.</span>
+          </label>
+          <div class="rating-row">
+            <label for="perfume-rating">Your rating</label>
+            <input id="perfume-rating" name="rating" type="range" min="0" max="100" value="75">
+            <output id="perfume-rating-output" for="perfume-rating">75</output>
+            <span class="out-of">/ 100</span>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" id="perfume-submit" type="submit">Add perfume</button>
+            <button class="button button-quiet is-hidden" id="perfume-cancel" type="button">Cancel edit</button>
+          </div>
+        </form>
+
+        <div class="list-heading">
+          <h3>Your collection</h3>
+          <span id="perfume-list-count" class="muted"></span>
+        </div>
+        <div id="perfume-list" class="card-list"></div>
+      </section>
+
+      <section class="panel" id="combos-panel" role="tabpanel" aria-labelledby="combos-tab" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LAYER YOUR FAVORITES</p>
+            <h2 id="combos-heading">Scent combinations</h2>
+            <p class="section-copy">Mix up to 10 perfumes and rate the result.</p>
+          </div>
+        </div>
+        <form class="card form-card" id="combo-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">♡</div>
+            <div><h3 id="combo-form-heading">Create a combination</h3><p>Choose perfumes from your collection.</p></div>
+          </div>
+          <input id="combo-id" type="hidden">
+          <label>Combination name
+            <input id="combo-name" name="name" maxlength="80" placeholder="e.g. Cozy vanilla cloud" required>
+          </label>
+          <fieldset class="perfume-picker">
+            <legend>Choose perfumes <span class="hint">(up to 10)</span></legend>
+            <div id="combo-perfume-options" class="checkbox-list"></div>
+          </fieldset>
+          <div class="rating-row">
+            <label for="combo-rating">Your rating</label>
+            <input id="combo-rating" name="rating" type="range" min="0" max="100" value="75">
+            <output id="combo-rating-output" for="combo-rating">75</output>
+            <span class="out-of">/ 100</span>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" id="combo-submit" type="submit">Save combination</button>
+            <button class="button button-quiet is-hidden" id="combo-cancel" type="button">Cancel edit</button>
+          </div>
+        </form>
+        <div class="list-heading">
+          <h3>Your combinations</h3>
+          <label class="sort-control">Sort
+            <select id="combo-sort" aria-label="Sort combinations">
+              <option value="rating">Highest rated</option>
+              <option value="name">Name A–Z</option>
+              <option value="recent">Recently added</option>
+            </select>
+          </label>
+        </div>
+        <div id="combo-list" class="card-list"></div>
+      </section>
+
+      <section class="panel" id="wishlist-panel" role="tabpanel" aria-labelledby="wishlist-tab" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SAVE FOR LATER</p>
+            <h2 id="wishlist-heading">Wishlist</h2>
+            <p class="section-copy">Keep track of perfumes you want to try.</p>
+          </div>
+        </div>
+        <form class="card form-card" id="wishlist-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">♡</div>
+            <div><h3>Add to your wishlist</h3><p>Save a perfume you’re curious about.</p></div>
+          </div>
+          <div class="form-grid">
+            <label>Perfume name
+              <input id="wishlist-name" name="name" maxlength="80" placeholder="e.g. Vanilla 28" required>
+            </label>
+            <label class="brand-field">Brand
+              <input id="wishlist-brand" name="brand" maxlength="80" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wishlist-brand-suggestions" autocomplete="off" placeholder="e.g. Kayali">
+              <span id="wishlist-brand-suggestions" class="brand-suggestions" role="listbox" aria-label="Brand suggestions" hidden></span>
+            </label>
+          </div>
+          <label>Notes
+            <input id="wishlist-notes" name="notes" maxlength="240" placeholder="Vanilla, amber, musk">
+            <span class="hint">Separate notes with commas.</span>
+          </label>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Add to wishlist</button>
+          </div>
+        </form>
+        <div class="list-heading"><h3>Perfumes to try</h3></div>
+        <div id="wishlist-list" class="card-list"></div>
+      </section>
+
+      <section class="panel" id="recommendations-panel" role="tabpanel" aria-labelledby="recommendations-tab" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR NEXT SIGNATURE SCENT</p>
+            <h2 id="recommendations-heading">Recommendations</h2>
+            <p class="section-copy">Suggestions match notes in your collection. Explore each perfume on Fragrantica.</p>
+          </div>
+          <button class="button button-quiet is-hidden" id="reset-recommendations" type="button">Reset declined</button>
+        </div>
+        <details class="card note-filter">
+          <summary>Notes you like <span id="liked-notes-count" class="muted"></span></summary>
+          <p class="hint">Choose notes from the recommendation catalog. Suggestions must contain at least one selected note; notes to avoid still apply. Only recorded notes can be filtered.</p>
+          <fieldset>
+            <legend>Liked notes</legend>
+            <div id="liked-notes-options" class="checkbox-list"></div>
+          </fieldset>
+        </details>
+        <details class="card note-filter">
+          <summary>Notes to avoid <span id="disliked-notes-count" class="muted"></span></summary>
+          <p class="hint">Choose from notes in this app’s recommendation catalog. Only recorded notes can be filtered; perfumes may contain other notes.</p>
+          <fieldset>
+            <legend>Disliked notes</legend>
+            <div id="disliked-notes-options" class="checkbox-list"></div>
+          </fieldset>
+        </details>
+        <p id="recommendation-count-message" class="section-copy is-hidden" role="status"></p>
+        <div id="recommendation-list" class="card-list"></div>
+      </section>
+
+      <section class="panel" id="profile-panel" aria-labelledby="profile-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ABOUT YOU</p>
+            <h2 id="profile-heading">Profile</h2>
+            <p class="section-copy">Make your scent journal your own.</p>
+          </div>
+        </div>
+        <form class="card form-card" id="profile-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">♡</div>
+            <div><h3>Your profile</h3><p>All fields are optional.</p></div>
+          </div>
+          <label>Display name
+            <input id="profile-name" name="name" maxlength="80" autocomplete="nickname" placeholder="What should we call you?">
+          </label>
+          <label>Favorite scent notes
+            <input id="profile-notes" name="notes" maxlength="240" placeholder="e.g. vanilla, rose, sandalwood">
+          </label>
+          <label>Short bio
+            <textarea id="profile-bio" name="bio" maxlength="500" rows="4" placeholder="A little about your scent style"></textarea>
+          </label>
+          <p class="hint profile-privacy">Your profile is stored in this browser on this device and included in exported backups. It does not create an account or sync between devices.</p>
+          <div class="form-actions"><button class="button button-primary" type="submit">Save profile</button></div>
+        </form>
+      </section>
+
+      <p class="privacy-note">Your journal is stored in this browser on this device. Use “Export backup” to save a copy.</p>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

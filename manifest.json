@@ -1,0 +1,17 @@
+{
+  "name": "BB App — Perfume Journal",
+  "short_name": "BB App",
+  "description": "A personal perfume and scent-combo journal.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffdfb",
+  "theme_color": "#416f87",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
