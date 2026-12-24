@@ -1,0 +1,13 @@
+# Personal journal exports
+bb-app-backup-*.json
+
+# Local editor settings and swap files
+.idea/
+.vs/
+.vscode/
+*.swp
+
+# OS metadata
+.DS_Store
+Desktop.ini
+Thumbs.db
