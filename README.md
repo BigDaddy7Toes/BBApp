@@ -6,6 +6,8 @@
 
 <p align="center">Catalog your perfumes, remember your favorite layers, and discover what to try next.</p>
 
+<p align="center"><a href="https://bigdaddy7toes.github.io/BBApp/"><strong>Open the journal</strong></a></p>
+
 ## What you can do
 
 | Section | What it’s for |
@@ -16,7 +18,13 @@
 | **Recommendations** | Explore suggestions from the built-in catalog based on the notes in your collection. Filter by notes you like or want to avoid, and follow links to Fragrantica. |
 | **Profile** | Personalize the journal with an optional display name, favorite notes, and bio. |
 
-## Run locally
+## Journal data
+
+Your journal and profile are stored in your browser on the device you use. Each browser and site address has its own copy. Use **Export backup** to download your data as JSON before clearing site data or switching devices. The current app supports export only.
+
+You can install the journal from a supported browser. After your first visit has cached the app, you can use it offline.
+
+## Local development
 
 BB App uses HTML, CSS, and vanilla JavaScript. It runs from a static web server with no build step or app dependencies.
 
@@ -30,11 +38,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 On Windows, use `py -3 -m http.server 8000 --bind 127.0.0.1`.
 
-Open [http://localhost:8000](http://localhost:8000) in your browser. The app can be installed from supported browsers. Once the service worker has cached the app on localhost or HTTPS, you can use the journal offline.
-
-## Journal data
-
-Your journal and profile are stored in your browser on the device you use. Each browser and site address has its own copy. Use **Export backup** to download your data as JSON before clearing site data or switching devices. The current app supports export only.
+Open [http://localhost:8000](http://localhost:8000) in your browser.
 
 ## Project files
 
